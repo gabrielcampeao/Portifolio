@@ -1,5 +1,5 @@
 import helpdesk from '../assets/HelpDeskPrint1.png'
-import stoneGym from '../assets/stonegym.png'
+import stoneGym from '../assets/stonegym.jpg'
 import helpdeskLogin from '../assets/helpdesk-login.jpg'
 import swagger from '../assets/marketplace-swagger.jpg'
 import swaggerRotas from '../assets/marketplace-swagger-rotas.jpg'
