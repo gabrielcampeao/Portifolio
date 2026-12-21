@@ -3,7 +3,13 @@ export const capabilities = [
     title: 'Backend e APIs',
     description:
       'Escrevo APIs REST e GraphQL com regras de negócio testadas, pensando em concorrência, idempotência e em quem vai manter o código depois.',
-    items: ['Node.js, TypeScript e NestJS', 'PostgreSQL, MongoDB e Redis', 'Testes, Docker e CI/CD'],
+    items: ['Node.js, TypeScript e NestJS', 'Java, Rust e PHP com Laravel', 'PostgreSQL, MongoDB e Redis'],
+  },
+  {
+    title: 'Cloud e infraestrutura',
+    description:
+      'Coloco os sistemas no ar e cuido deles depois: contêineres, clusters Kubernetes, funções serverless e filas na AWS, com deploy automatizado e monitoramento.',
+    items: ['Clusters Kubernetes', 'AWS: EC2, Lambda, DynamoDB, SQS e SNS', 'Docker, CI/CD e Grafana'],
   },
   {
     title: 'IA aplicada e segurança',
