@@ -1,12 +1,15 @@
 import { Link } from 'react-router-dom'
 import { ArrowUpRight, CircleDot, Github, Linkedin } from 'lucide-react'
-import { motion } from 'framer-motion'
+import { m as motion } from 'framer-motion'
 import { Badge } from '../ui/Badge'
 import { fadeUp, baseTransition, staggerContainer } from '../../motionConfig'
 import { ScrambleText } from '../ui/TextScrambleEffect'
 import { AnimatedGridPattern } from '../ui/animated-grid-pattern'
 
 const skills = [
+  'IA aplicada',
+  'Segurança de IA',
+  'Python',
   'Interfaces Web',
   'React.js',
   'Next.js',
@@ -14,7 +17,6 @@ const skills = [
   'Backend',
   'Java',
   'Spring Boot',
-  'Python',
   'FastAPI',
   'SQL Alchemy',
   'MySQL',
@@ -57,12 +59,12 @@ export function Hero() {
             variants={fadeUp}
             transition={{ ...baseTransition, delay: 0.05 }}
           >
-            <h1 className="text-3xl font-medium uppercase tracking-[0.15em] text-foreground sm:text-4xl">
+            <h1 className="text-3xl font-medium uppercase tracking-[0.08em] sm:tracking-[0.15em] text-foreground sm:text-4xl">
               <span className="font-mono">
                 <ScrambleText text="Desenvolvedor Web & Backend" />
               </span>
             </h1>
-            <p className="max-w-xl text-sm leading-relaxed text-foreground text-justify">
+            <p className="max-w-xl text-sm leading-relaxed text-foreground text-left md:text-justify">
               Curto tanto montar telas quanto resolver a lógica por trás delas, desde
               autenticação até modelagem de banco. No fim, gosto de ver o sistema
               rodando de verdade, não só no papel.
@@ -144,7 +146,7 @@ export function Hero() {
               </div>
 
               <div className="flex-1 space-y-4">
-                <p className="max-w-xl text-sm leading-relaxed text-gray-500 text-justify">
+                <p className="max-w-xl text-sm leading-relaxed text-gray-500 text-left md:text-justify">
                   Trabalhei com logística antes de virar dev, e isso me deixou
                   meio obcecado por organização. Dá pra ver isso no jeito que
                   estruturo os projetos.

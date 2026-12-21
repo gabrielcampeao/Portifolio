@@ -46,7 +46,7 @@ export function ProjectDetailPage() {
               <div className="text-[0.65rem] uppercase tracking-[0.25em] text-muted-foreground">
                 {role} · {year}
               </div>
-              <h1 className="text-2xl font-medium uppercase tracking-[0.2em] text-foreground">
+              <h1 className="text-2xl font-medium uppercase tracking-[0.1em] sm:tracking-[0.2em] text-foreground">
                 {title}
               </h1>
               <p className="max-w-xl text-sm leading-relaxed text-muted-foreground">

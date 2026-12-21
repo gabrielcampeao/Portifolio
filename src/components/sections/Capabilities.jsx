@@ -1,5 +1,5 @@
 import { capabilities } from '../../data/site'
-import { motion } from 'framer-motion'
+import { m as motion } from 'framer-motion'
 import { fadeUp, baseTransition, staggerContainer } from '../../motionConfig'
 import { CircleDot } from 'lucide-react'
 
@@ -34,7 +34,7 @@ export function Capabilities() {
                 >
                   Como posso contribuir
                 </h2>
-                <p className="max-w-sm text-[0.8rem] leading-relaxed text-muted-foreground text-justify">
+                <p className="max-w-sm text-[0.8rem] leading-relaxed text-muted-foreground text-left md:text-justify">
                   Construo sistemas web, desde interfaces até APIs e banco de dados, sempre buscando código limpo e aplicações bem estruturadas.
                 </p>
               </div>
@@ -93,7 +93,7 @@ export function Capabilities() {
                       <h3 className="text-[0.78rem] font-medium uppercase tracking-[0.22em] text-foreground">
                         {title}
                       </h3>
-                      <p className="max-w-xl text-[0.8rem] leading-relaxed text-muted-foreground text-justify">
+                      <p className="max-w-xl text-[0.8rem] leading-relaxed text-muted-foreground text-left md:text-justify">
                         {description}
                       </p>
                     </div>

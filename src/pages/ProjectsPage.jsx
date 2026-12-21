@@ -1,6 +1,6 @@
 import { projects } from '../data/projects'
 import { ProjectCard } from '../components/ui/ProjectCard'
-import { motion } from 'framer-motion'
+import { m as motion } from 'framer-motion'
 import { baseTransition, fadeUp, staggerContainer } from '../motionConfig'
 import { DotPattern } from '../components/ui/dot-pattern'
 
@@ -32,7 +32,7 @@ export function ProjectsPage() {
           <motion.h1
            variants={fadeUp} 
            transition={baseTransition} 
-           className="mb-4 text-2xl font-medium uppercase tracking-[0.2em] text-foreground"
+           className="mb-4 text-2xl font-medium uppercase tracking-[0.1em] sm:tracking-[0.2em] text-foreground"
           >
             Projetos
           </motion.h1>
@@ -40,7 +40,7 @@ export function ProjectsPage() {
           <motion.p
            variants={fadeUp} 
            transition={baseTransition} 
-           className="max-w-xl text-sm leading-relaxed text-muted-foreground text-justify"
+           className="max-w-xl text-sm leading-relaxed text-muted-foreground text-left md:text-justify"
           >
             Projetos desenvolvidos com foco em prática real,
             envolvendo construção de interfaces, APIs e integração

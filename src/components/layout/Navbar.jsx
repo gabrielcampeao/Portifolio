@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { Moon, Sun, Menu, X } from 'lucide-react'
-import { motion, AnimatePresence } from 'framer-motion'
+import { m as motion, AnimatePresence } from 'framer-motion'
 import { useTheme } from '../../hooks/useTheme'
 import { Button } from '../ui/Button'
 import { fadeUp, baseTransition, staggerContainer } from '../../motionConfig'
@@ -33,7 +33,7 @@ export function Navbar() {
           <Link to="/" className="flex items-center gap-2">
             <div className="flex h-8 w-8 shrink-0 items-center justify-center">
             </div>
-            <div className="flex flex-col text-xs uppercase tracking-[0.25em] text-muted-foreground">
+            <div className="flex flex-col gap-1 text-xs uppercase tracking-[0.18em] text-muted-foreground sm:tracking-[0.25em]">
               <span className="leading-none">Gabriel Campeão</span>
               <span className="leading-none text-foreground">Portfólio</span>
             </div>

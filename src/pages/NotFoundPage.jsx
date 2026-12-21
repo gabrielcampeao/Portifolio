@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion'
+import { m as motion } from 'framer-motion'
 import { ArrowLeft, Compass } from 'lucide-react'
 import { Link, useLocation } from 'react-router-dom'
 import { baseTransition, fadeUp, staggerContainer } from '../motionConfig'
@@ -70,7 +70,7 @@ export function NotFoundPage() {
                             <motion.p
                                 variants={fadeUp}
                                 transition={{ ...baseTransition, delay: 0.12 }}
-                                className="mt-5 max-w-xl text-sm leading-relaxed text-muted-foreground text-justify sm:text-base"
+                                className="mt-5 max-w-xl text-sm leading-relaxed text-muted-foreground text-left md:text-justify sm:text-base"
                             >
                                 A página que voce tentou acessar nao foi encontrada. O endereço pode
                                 ter sido digitado incorretamente, removido ou ainda não foi publicado.

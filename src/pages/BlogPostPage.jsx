@@ -37,7 +37,7 @@ export function BlogPostPage() {
               <span className="h-px w-4 bg-border/70" />
               <span>{readTime}</span>
             </div>
-            <h1 className="max-w-xl text-2xl font-medium uppercase tracking-[0.2em] text-foreground">
+            <h1 className="max-w-xl text-2xl font-medium uppercase tracking-[0.08em] sm:tracking-[0.2em] text-foreground">
               {title}
             </h1>
           </div>

@@ -1,9 +1,8 @@
 
 import { useState } from 'react'
-import { motion } from 'framer-motion'
+import { m as motion } from 'framer-motion'
 import { fadeUp, baseTransition, staggerContainer } from '../../motionConfig'
 
-import emailjs from '@emailjs/browser';
 import { toast } from 'sonner'
 
 export function ContactSection() {
@@ -59,7 +58,8 @@ export function ContactSection() {
       return
     }
 
-    const sendPromisse = emailjs.send(
+    const sendPromisse = import('@emailjs/browser').then(({ default: emailjs }) =>
+      emailjs.send(
         serviceId,
         templateId,
         {
@@ -69,6 +69,7 @@ export function ContactSection() {
         },
         publicKey
       )
+    )
 
       toast.promise(sendPromisse, {
         loading: 'Enviando Email...',
