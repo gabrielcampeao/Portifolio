@@ -1,10 +1,18 @@
-import { posts } from '../../data/blog'
+import { useEffect, useState } from 'react'
 import { SectionHeader } from '../ui/SectionHeader'
 import { BlogCard } from '../ui/BlogCard'
-import { motion } from 'framer-motion'
+import { m as motion } from 'framer-motion'
 import { fadeUp, baseTransition, staggerContainer } from '../../motionConfig'
 
 export function BlogPreview() {
+  const [posts, setPosts] = useState([])
+  useEffect(() => {
+    let ativo = true
+    import('../../data/blog').then((m) => ativo && setPosts(m.posts))
+    return () => {
+      ativo = false
+    }
+  }, [])
   return (
     <section className="border-b border-border/60 bg-background">
       <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 lg:px-0 lg:py-14">

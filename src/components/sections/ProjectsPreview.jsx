@@ -1,7 +1,7 @@
 import { projects } from '../../data/projects'
 import { SectionHeader } from '../ui/SectionHeader'
 import { ProjectCard } from '../ui/ProjectCard'
-import { motion } from 'framer-motion'
+import { m as motion } from 'framer-motion'
 import { fadeUp, baseTransition, staggerContainer } from '../../motionConfig'
 
 export function ProjectsPreview() {

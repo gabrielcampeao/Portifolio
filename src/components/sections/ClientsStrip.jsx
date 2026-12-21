@@ -1,5 +1,5 @@
 import { clients } from '../../data/site'
-import { motion } from 'framer-motion'
+import { m as motion } from 'framer-motion'
 import { fadeUp, baseTransition, staggerContainer } from '../../motionConfig'
 
 export function ClientsStrip() {

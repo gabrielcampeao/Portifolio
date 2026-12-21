@@ -1,6 +1,6 @@
 import { professionalTimeline, learningTimeline } from '../../data/site'
 import { SectionHeader } from '../ui/SectionHeader'
-import { motion } from 'framer-motion'
+import { m as motion } from 'framer-motion'
 import { fadeUpSlow, baseTransition, staggerContainer } from '../../motionConfig'
 
 // timeline genérica para utilizar duas
@@ -72,7 +72,7 @@ export function ProcessTimeline() {
         <div className="grid gap-12 md:grid-cols-2">
 
           {/* EXPERIÊNCIA */}
-          <div className="space-y-4 text-justify">
+          <div className="space-y-4 text-left md:text-justify">
             <p className="text-[0.8rem] uppercase tracking-[0.3em] text-muted-foreground">
               Experiência
             </p>
@@ -80,7 +80,7 @@ export function ProcessTimeline() {
           </div>
 
           {/* APRENDIZADO */}
-          <div className="space-y-4 text-justify">
+          <div className="space-y-4 text-left md:text-justify">
             <p className="text-[0.8rem] uppercase tracking-[0.3em] text-muted-foreground">
               Aprendizado
             </p>

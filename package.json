@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && vite build --ssr src/seo/metadados.js --outDir dist-seo && node scripts/gerar-paginas-seo.mjs",
     "preview": "vite preview",
     "deploy": "gh-pages -d dist"
   },

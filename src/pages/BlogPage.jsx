@@ -1,6 +1,6 @@
 import { posts } from '../data/blog'
 import { BlogCard } from '../components/ui/BlogCard'
-import { motion } from 'framer-motion'
+import { m as motion } from 'framer-motion'
 import { baseTransition, fadeUp, staggerContainer } from '../motionConfig'
 import { DotPattern } from '../components/ui/dot-pattern'
 
@@ -30,14 +30,14 @@ export function BlogPage() {
           <motion.h1
             variants={fadeUp}
             transition={baseTransition}
-            className="mb-4 text-2xl font-medium uppercase tracking-[0.2em] text-foreground"
+            className="mb-4 text-2xl font-medium uppercase tracking-[0.1em] sm:tracking-[0.2em] text-foreground"
           >
             Anotações
           </motion.h1>
           <motion.p
             variants={fadeUp}
             transition={baseTransition}
-            className="max-w-xl text-sm leading-relaxed text-muted-foreground text-justify"
+            className="max-w-xl text-sm leading-relaxed text-muted-foreground text-left md:text-justify"
           >
             Anotações e aprendizados sobre meu desenvolvimento pessoal
             como profissional, a cada dia me qualificando
@@ -47,7 +47,7 @@ export function BlogPage() {
           <motion.p
             variants={fadeUp}
             transition={baseTransition}
-            className="mt-4 max-w-xl text-sm leading-relaxed text-muted-foreground text-justify"
+            className="mt-4 max-w-xl text-sm leading-relaxed text-muted-foreground text-left md:text-justify"
           >
             Recentemente venho me aprofundando em fundamentos de redes
             (IPv4, IPv6) e cibersegurança, além de reforçar a base de
