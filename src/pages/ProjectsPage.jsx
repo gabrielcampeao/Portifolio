@@ -42,10 +42,9 @@ export function ProjectsPage() {
            transition={baseTransition} 
            className="max-w-xl text-sm leading-relaxed text-muted-foreground text-left md:text-justify"
           >
-            Projetos desenvolvidos com foco em prática real,
-            envolvendo construção de interfaces, APIs e integração
-            com banco de dados, sempre buscando código organizado
-            e aplicações bem estruturadas.
+            Ferramentas de segurança e avaliação de IA, APIs com
+            testes de concorrência e aplicações web completas. Cada
+            projeto mostra o que fiz, como testei e o que aprendi.
           </motion.p>
 
         </div>

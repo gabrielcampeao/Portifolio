@@ -7,27 +7,24 @@ import { ScrambleText } from '../ui/TextScrambleEffect'
 import { AnimatedGridPattern } from '../ui/animated-grid-pattern'
 
 const skills = [
+  'Node.js',
+  'TypeScript',
+  'NestJS',
+  'Python',
+  'PostgreSQL',
+  'MongoDB',
+  'Redis',
+  'GraphQL',
+  'Docker',
+  'React',
   'IA aplicada',
   'Segurança de IA',
-  'Python',
-  'Interfaces Web',
-  'React.js',
-  'Next.js',
-  'Tailwind CSS',
-  'Backend',
-  'Java',
-  'Spring Boot',
-  'FastAPI',
-  'SQL Alchemy',
-  'MySQL',
-  'PostgreSQL',
-  'Git'
 ]
 
 const stats = [
-  { label: 'Experiência Pessoal', value: '+1 anos' },
-  { label: 'Projetos Feitos', value: '+5' },
-  { label: 'Foco', value: 'Backend' },
+  { label: 'Desde', value: '2024' },
+  { label: 'Projetos', value: '9' },
+  { label: 'Foco', value: 'Backend e IA' },
 ]
 
 export function Hero() {
@@ -51,7 +48,7 @@ export function Hero() {
             transition={{ ...baseTransition, delay: 0 }}
           >
             <CircleDot className="h-2.5 w-2.5 text-green-600 animate-pulse" />
-            <span>Desenvolvedor na Engaged</span>
+            <span>Backend e IA aplicada</span>
           </motion.div>
 
           <motion.div
@@ -61,13 +58,13 @@ export function Hero() {
           >
             <h1 className="text-3xl font-medium uppercase tracking-[0.08em] sm:tracking-[0.15em] text-foreground sm:text-4xl">
               <span className="font-mono">
-                <ScrambleText text="Desenvolvedor Web & Backend" />
+                <ScrambleText text="Desenvolvedor Backend" />
               </span>
             </h1>
             <p className="max-w-xl text-sm leading-relaxed text-foreground text-left md:text-justify">
-              Curto tanto montar telas quanto resolver a lógica por trás delas, desde
-              autenticação até modelagem de banco. No fim, gosto de ver o sistema
-              rodando de verdade, não só no papel.
+              Crio APIs e integrações com Node.js e TypeScript no dia a dia. Fora do
+              trabalho estudo IA aplicada e segurança de agentes, e publico o que meço:
+              benchmarks, testes e também o que não funcionou.
             </p>
           </motion.div>
 
@@ -126,14 +123,7 @@ export function Hero() {
           transition={{ ...baseTransition, delay: 0.2 }}
         >
           <motion.div
-            className="relative overflow-hidden rounded-xl border border-white/10 bg-transparent backdrop-blur-lg p-6 shadow-xl hover:-translate-y-2 transition-all duration-300"
-            animate={{ y: [0, -25, 0] }}
-            transition={{
-              duration: 1.2,
-              times: [0, 0.35, 1],
-              ease: 'easeInOut',
-              repeat: Infinity,
-            }}
+            className="relative overflow-hidden rounded-xl border border-border/60 bg-transparent backdrop-blur-lg p-6 shadow-xl"
           >
             <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(255,255,255,0.08),_transparent_55%),radial-gradient(circle_at_bottom,_rgba(0,0,0,0.45),_transparent_60%)]" />
             <div className="relative flex flex-col gap-6 sm:flex-row sm:items-center">
@@ -146,10 +136,10 @@ export function Hero() {
               </div>
 
               <div className="flex-1 space-y-4">
-                <p className="max-w-xl text-sm leading-relaxed text-gray-500 text-left md:text-justify">
-                  Trabalhei com logística antes de virar dev, e isso me deixou
-                  meio obcecado por organização. Dá pra ver isso no jeito que
-                  estruturo os projetos.
+                <p className="max-w-xl text-sm leading-relaxed text-muted-foreground">
+                  Trabalhei com logística e suporte técnico antes de programar.
+                  Do suporte ficou o hábito de reproduzir o erro antes de mexer
+                  no código e de deixar tudo documentado.
                 </p>
                 <div className="grid grid-cols-3 gap-3 text-[0.65rem] uppercase tracking-[0.2em] text-muted-foreground">
                   {stats.map(({ label, value }) => (
