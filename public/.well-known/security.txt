@@ -1,0 +1,4 @@
+Contact: https://github.com/gabrielcampeao/Portifolio/security/advisories/new
+Expires: 2027-12-21T00:00:00.000Z
+Preferred-Languages: pt-BR, en
+Canonical: https://gabrielcampeao.xyz/.well-known/security.txt

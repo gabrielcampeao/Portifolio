@@ -22,10 +22,9 @@
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "react-markdown": "^10.1.0",
-    "react-router-dom": "^6.23.1",
+    "react-router-dom": "7.18.8",
     "rehype-sanitize": "^6.0.0",
     "remark-gfm": "^4.0.1",
-    "shadcn": "^4.3.1",
     "shiki": "^4.0.2",
     "sonner": "^2.0.7",
     "tailwind-merge": "^3.5.0",
@@ -40,6 +39,7 @@
     "autoprefixer": "^10.4.19",
     "gh-pages": "^6.3.0",
     "postcss": "^8.4.38",
+    "shadcn": "^4.3.1",
     "tailwindcss": "^3.4.4",
     "vite": "^7.3.2"
   }
