@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 298" width="360" height="298" role="img" aria-label="Como o MongoDB organiza os dados" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
+<rect width="360" height="298" rx="14" fill="#0f0f10"/>
+<text x="180.0" y="34" text-anchor="middle" font-size="11" letter-spacing="3" fill="#a1a1aa">COMO O MONGODB ORGANIZA OS DADOS</text>
+<rect x="30" y="58" width="300" height="200" rx="9" fill="#18181b" stroke="#3f3f46"/>
+<text x="44" y="80" font-size="12.5" fill="#e4e4e7">servidor</text>
+<text x="316" y="80" text-anchor="end" font-size="10.5" fill="#a1a1aa">mongosh</text>
+<rect x="46" y="92" width="268" height="160" rx="9" fill="#0f0f10" stroke="#3f3f46"/>
+<text x="60" y="114" font-size="12.5" fill="#e4e4e7">banco</text>
+<text x="300" y="114" text-anchor="end" font-size="10.5" fill="#a1a1aa">use schol</text>
+<rect x="62" y="126" width="236" height="120" rx="9" fill="#18181b" stroke="#3f3f46"/>
+<text x="76" y="148" font-size="12.5" fill="#e4e4e7">coleção</text>
+<text x="284" y="148" text-anchor="end" font-size="10.5" fill="#a1a1aa">db.students</text>
+<rect x="78" y="160" width="204" height="80" rx="9" fill="#0f0f10" stroke="#3f3f46"/>
+<text x="92" y="182" font-size="12.5" fill="#e4e4e7">documento</text>
+<text x="268" y="182" text-anchor="end" font-size="10.5" fill="#a1a1aa">{ name, gpa }</text>
+<text x="180.0" y="282" text-anchor="middle" font-size="10.5" fill="#a1a1aa">cada documento pode ter campos diferentes</text>
+</svg>
