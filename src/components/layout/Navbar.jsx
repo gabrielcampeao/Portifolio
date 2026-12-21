@@ -12,7 +12,6 @@ const navLinks = [
   { to: '/', label: 'Início' },
   { to: '/projects', label: 'Projetos' },
   { to: '/blog', label: 'Blog' },
-  { to: '/curriculo', label: 'Currículo' },
   { to: '/#contact', label: 'Contato' },
 ]
 
@@ -23,7 +22,7 @@ export function Navbar() {
 
   return (
     <motion.header
-      className="print:hidden sticky top-0 z-40 border-b border-border/60 bg-background/80 backdrop-blur-xl"
+      className="sticky top-0 z-40 border-b border-border/60 bg-background/80 backdrop-blur-xl"
       initial="hidden"
       animate="visible"
       variants={staggerContainer(0.06)}

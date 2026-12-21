@@ -1,6 +1,5 @@
 import { projects } from '../data/projects.js'
 import { posts } from '../data/blog.js'
-import { curriculo } from '../data/curriculo.js'
 
 export const SITE_URL = 'https://gabrielcampeao.xyz'
 export const SITE_NAME = 'Gabriel Campeão'
@@ -55,11 +54,7 @@ const pessoa = {
   '@id': `${SITE_URL}/#pessoa`,
   name: AUTOR,
   url: `${SITE_URL}/`,
-  image: `${SITE_URL}/og/padrao.png`,
-  jobTitle: 'Desenvolvedor Backend',
-  worksFor: { '@type': 'Organization', name: 'EngagED' },
-  knowsAbout: ['Node.js', 'TypeScript', 'NestJS', 'PostgreSQL', 'MongoDB', 'Redis', 'GraphQL', 'Docker', 'Python', 'IA aplicada', 'Segurança de IA', 'RAG', 'LoRA', 'Injeção de prompt'],
-  knowsLanguage: ['pt-BR', 'en'],
+  jobTitle: 'Desenvolvedor Web, IA aplicada e Segurança de IA',
   address: {
     '@type': 'PostalAddress',
     addressLocality: 'Curitiba',
@@ -241,35 +236,6 @@ export function rotaPost(p) {
   }
 }
 
-export function rotaCurriculo() {
-  return {
-    path: '/curriculo',
-    title: 'Currículo | Gabriel Campeão, Desenvolvedor Backend',
-    description: cortar(`Currículo de Gabriel Campeão: desenvolvedor backend com Node.js, TypeScript e PostgreSQL na EngagED, com projetos de IA aplicada e segurança de IA. PDF para baixar.`),
-    image: urlAbsoluta(IMAGEM_PADRAO),
-    type: 'profile',
-    h1: curriculo.nome,
-    texto: [curriculo.cargo, curriculo.resumo, ...curriculo.experiencias.map((e) => `${e.cargo}, ${e.empresa}, ${e.periodo}`)],
-    jsonLd: grafo(
-      {
-        '@type': 'ProfilePage',
-        url: canonica('/curriculo'),
-        name: 'Currículo de Gabriel Campeão',
-        mainEntity: { '@id': `${SITE_URL}/#pessoa` },
-      },
-      {
-        ...pessoa,
-        email: `mailto:${curriculo.email}`,
-        hasOccupation: { '@type': 'Occupation', name: 'Desenvolvedor Backend', skills: curriculo.habilidades.map((h) => h.itens).join(', ') },
-      },
-      trilha([
-        { nome: 'Início', path: '/' },
-        { nome: 'Currículo', path: '/curriculo' },
-      ])
-    ),
-  }
-}
-
 export function rotaNaoEncontrada() {
   return {
     path: '/404',
@@ -290,7 +256,6 @@ export function todasAsRotas() {
     ...projects.map(rotaProjeto),
     rotaBlog(),
     ...posts.map(rotaPost),
-    rotaCurriculo(),
   ]
 }
 
@@ -299,7 +264,6 @@ export function rotaPorCaminho(pathname) {
   if (limpo === '/') return rotaHome()
   if (limpo === '/projects') return rotaProjetos()
   if (limpo === '/blog') return rotaBlog()
-  if (limpo === '/curriculo') return rotaCurriculo()
   const proj = /^\/projects\/([^/]+)$/.exec(limpo)
   if (proj) {
     const p = projects.find((x) => x.slug === proj[1])
@@ -336,7 +300,6 @@ export function textoLlms() {
     '',
     '## Optional',
     '',
-    `- [Currículo](${SITE_URL}/curriculo): experiência, habilidades e PDF para baixar`,
     `- [Sitemap](${SITE_URL}/sitemap.xml)`,
     `- [Texto completo dos projetos e posts](${SITE_URL}/llms-full.txt)`,
     '',
