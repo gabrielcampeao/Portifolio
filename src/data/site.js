@@ -1,27 +1,27 @@
 export const capabilities = [
   {
-    title: 'Desenvolvimento Frontend',
+    title: 'Backend e APIs',
     description:
-      'Monto interfaces com React e Next.js pensando em como a pessoa vai usar aquilo, não só em como fica bonito.',
-    items: ['React / Next.js', 'Componentização', 'Integração com APIs'],
+      'Escrevo APIs REST e GraphQL com regras de negócio testadas, pensando em concorrência, idempotência e em quem vai manter o código depois.',
+    items: ['Node.js, TypeScript e NestJS', 'PostgreSQL, MongoDB e Redis', 'Testes, Docker e CI/CD'],
   },
   {
-    title: 'Backend & APIs',
+    title: 'IA aplicada e segurança',
     description:
-      'Escrevo APIs e regras de negócio buscando manter o código simples de entender daqui a seis meses.',
-    items: ['Java + Spring Boot', 'PHP', 'MySQL'],
+      'Construo e meço sistemas com modelos de linguagem: busca com RAG, fine tuning com LoRA e testes de ataque contra agentes, sempre com números reproduzíveis.',
+    items: ['RAG e avaliação', 'Fine tuning com LoRA', 'Red team de agentes'],
   },
   {
-    title: 'Estrutura de Sistemas',
+    title: 'Frontend',
     description:
-      'Desenho o banco de dados e a ligação entre front e back antes de sair codando, pra evitar retrabalho depois.',
-    items: ['Arquitetura básica', 'CRUDs completos', 'Integração de sistemas'],
+      'Monto interfaces com React, Next.js e Vue pensando em como a pessoa vai usar aquilo, carregando só o que a tela precisa.',
+    items: ['React e Next.js', 'Vue 3 e Quasar', 'Tailwind CSS'],
   },
   {
-    title: 'IA no Desenvolvimento',
+    title: 'IA no desenvolvimento',
     description:
-      'Trabalho com agentes de código como o Claude Code e o Codex, com especificação antes do código e revisão minha em cada PR.',
-    items: ['Claude Code e Codex', 'Superpowers e Spec Kit', 'Git worktree'],
+      'Trabalho com agentes de código como o Claude Code, com especificação antes do código e revisão minha em cada PR.',
+    items: ['Claude Code', 'Spec antes do código', 'Git worktree'],
   },
 ]
 
@@ -30,64 +30,64 @@ export const professionalTimeline = [
     number: '01',
     title: 'Auxiliar de Logística (2022 a 2024)',
     description:
-      'Atuação em empresa de logística, com foco em organização e controle de estoque, além de suporte em processos operacionais e administrativos relacionados à cadeia de suprimentos.',
+      'Jovem aprendiz no almoxarifado: conferência de entrada e saída de materiais, organização do estoque e registro das movimentações no sistema.',
   },
   {
     number: '02',
-    title: 'Projetos Acadêmicos (2022 a 2024)',
+    title: 'Projetos pessoais (2022 a 2024)',
     description:
-      'Desenvolvimento de projetos práticos durante a graduação e ensino médio, incluindo aplicações web, sistemas com banco de dados e estudos em desenvolvimento Full Stack.',
+      'Primeiros projetos durante o ensino médio: aplicações web, sistemas com banco de dados e muito código jogado fora até entender o que funcionava.',
   },
   {
     number: '03',
     title: 'Exército Brasileiro (2025 a 2026)',
     description:
-      'Auxiliar do Furriel, responsável pelo controle de arranchamento e apoio administrativo, Destaque da Linha de Fogo do ano pelo desempenho e disciplina.',
+      'Auxiliar do furriel, com controle de arranchamento e apoio administrativo. Destaque da Linha de Fogo do ano pelo desempenho e pela disciplina.',
   },
   {
-  number: '04',
-  title: 'Suporte N1/N2 (2026)',
-  description:
-    'Atendimento e resolução de chamados técnicos de nível 1 e 2, com foco em diagnóstico de problemas e suporte ao usuário.',
+    number: '04',
+    title: 'Suporte Técnico N1/N2 (2026)',
+    description:
+      'Investigação de chamados até a causa: reprodução de erros, consultas ao banco e análise de integrações via API, além de automações em Python e n8n.',
   },
   {
     number: '05',
-    title: 'Desenvolvedor na Engaged (2026, atual)',
+    title: 'Desenvolvedor Backend (2026, atual)',
     description:
-      'Entrei para o time de desenvolvimento da Engaged, onde trabalho hoje escrevendo código no dia a dia.',
+      'APIs em Node.js e TypeScript com MongoDB e GraphQL, painel interno de relatórios e migração de dados, com testes e revisão em cada pull request.',
   },
 ]
 
 export const learningTimeline = [
   {
     number: '01',
-    title: 'Ensino Médio Tecnologia (2022 a 2024)',
+    title: 'Ensino médio com foco em tecnologia (2022 a 2024)',
     description:
-      'Formação inicial com foco em tecnologia, adquirindo base em lógica, sistemas e fundamentos de desenvolvimento.',
+      'Base em lógica, sistemas e fundamentos de desenvolvimento.',
   },
   {
     number: '02',
     title: 'Cursos e prática independente (2024)',
     description:
-      'Estudo contínuo com cursos online e desenvolvimento de projetos próprios para evoluir habilidades em programação.',
+      'Cursos online e projetos próprios para ganhar ritmo em programação.',
   },
   {
     number: '03',
-    title: 'Graduação em Engenharia De Software (2026 a 2029)',
+    title: 'Engenharia de Software, UNINTER (2026 a 2029)',
     description:
-      'Atualmente cursando Engenharia de Software, aprofundando conhecimentos em desenvolvimento e arquitetura de software.',
+      'Graduação em andamento, com foco em desenvolvimento e arquitetura de software.',
   },
   {
-  number: '04',
-  title: 'Algoritmos e Lógica de Programação: O Curso COMPLETO',
-  description:
-    'Curso completo sobre lógica de programação e algoritmos, base fundamental para o desenvolvimento de software.',
+    number: '04',
+    title: 'Algoritmos e lógica de programação (2026)',
+    description:
+      'Curso de algoritmos e lógica, a base que uso para pensar antes de escrever código.',
   },
   {
-  number: '05',
-  title: 'Nivelamento: Formação em Cibersegurança',
-  description:
-    'Módulo de nivelamento da formação em cibersegurança, com fundamentos essenciais para atuação na área de segurança da informação.',
+    number: '05',
+    title: 'Formação em cibersegurança, RNP (2026)',
+    description:
+      'Módulo de nivelamento com os fundamentos de segurança da informação.',
   },
   {
     number: '06',
@@ -107,12 +107,18 @@ export const learningTimeline = [
     description:
       'Estudos para a certificação da AWS: permissões, buckets S3 seguros, instâncias EC2 atrás de load balancer e detecção de ameaças.',
   },
+  {
+    number: '09',
+    title: 'IA aplicada e segurança de IA (2026)',
+    description:
+      'Leitura de papers sobre injeção de prompt, RAG e fine tuning, transformada em projetos medidos: feint, guardrails, raglab e LoRA.',
+  },
 ]
 
 export const clients = [
-  'Help Desk System',
-  'Stone Gym',
+  'Feint',
+  'Guardrails',
+  'Raglab',
   'Marketplace API',
-  'Conversor Online',
-  'Temp Email',
+  'Wapper',
 ]

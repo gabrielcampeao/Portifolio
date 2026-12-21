@@ -1,7 +1,7 @@
 export const posts = [
   {
     slug: 'designing-with-restraint',
-    title: 'Projetando com Contenção',
+    title: 'Projetando com contenção',
     date: 'Abr 21, 2026',
     category: 'Frontend',
     excerpt:
@@ -134,7 +134,7 @@ com o passar do tempo.
   },
 {
   slug: 'guia-estudos-mongodb',
-  title: 'Guia de Estudos MongoDB',
+  title: 'Guia de estudos de MongoDB',
   date: 'Jun 22, 2026',
   category: 'Banco de Dados',
   excerpt:
@@ -530,7 +530,7 @@ MongoDB é um banco de dados NoSQL flexível e orientado a documentos. Com ele �
   },
   {
     slug: 'guia-estudos-nodejs',
-    title: 'Guia de Estudos Node.js',
+    title: 'Guia de estudos de Node.js',
     date: 'Jul 14, 2026',
     category: 'Backend',
     excerpt:
@@ -743,7 +743,7 @@ Ainda preciso entender melhor como investigar vazamento de memória e como ler u
   },
   {
     slug: 'anotacoes-docker',
-    title: 'Docker na Prática',
+    title: 'Docker na prática',
     date: 'Ago 05, 2026',
     category: 'DevOps',
     excerpt:
@@ -992,7 +992,7 @@ Pipeline lento acaba sendo ignorado, porque a tentação de mesclar sem esperar 
   },
   {
     slug: 'verificacao-no-grafana',
-    title: 'Verificando um Deploy no Grafana',
+    title: 'Verificando um deploy no Grafana',
     date: 'Set 16, 2026',
     category: 'Observabilidade',
     excerpt:
@@ -1089,7 +1089,7 @@ Métrica mostra que algo está errado, mas raramente mostra o motivo. Pra chegar
   },
   {
     slug: 'anotacoes-kubernetes',
-    title: 'Primeiros Passos com Kubernetes',
+    title: 'Primeiros passos com Kubernetes',
     date: 'Out 09, 2026',
     category: 'DevOps',
     excerpt:
@@ -1461,7 +1461,7 @@ Nos simulados, os assuntos que mais se repetem são o modelo de responsabilidade
   },
   {
     slug: 'agentes-de-ia-no-desenvolvimento',
-    title: 'Como Uso Agentes de IA no Desenvolvimento',
+    title: 'Como uso agentes de IA no desenvolvimento',
     date: 'Nov 10, 2026',
     category: 'IA',
     excerpt:
@@ -1614,7 +1614,7 @@ O agente também não lê credencial e não expõe credencial. A leitura do \`.e
   },
   {
     slug: 'texto-generico-de-ia',
-    title: 'Por Que Texto de IA Soa Igual',
+    title: 'Por que texto de IA soa igual',
     date: 'Nov 18, 2026',
     category: 'IA',
     excerpt:
@@ -1682,7 +1682,7 @@ O paper que mais me fez pensar foi o de Shumailov e colegas, publicado depois na
   },
   {
     slug: 'injecao-de-prompt-em-agentes',
-    title: 'Injeção de Prompt em Agentes de IA',
+    title: 'Injeção de prompt em agentes de IA',
     date: 'Nov 29, 2026',
     category: 'IA',
     excerpt:
@@ -1741,7 +1741,7 @@ E medir é obrigatório. Antes de rodar o benchmark eu achava que o spotlighting
   },
   {
     slug: 'medindo-seguranca-de-agentes',
-    title: 'Como Medir se um Agente de IA é Seguro',
+    title: 'Como medir se um agente de IA é seguro',
     date: 'Dez 09, 2026',
     category: 'IA',
     excerpt:
@@ -1808,7 +1808,7 @@ Medir segurança de agente é mais parecido com fazer experimento do que com rod
   },
   {
     slug: 'rag-e-fine-tuning-na-pratica',
-    title: 'RAG e Fine Tuning com LoRA na Prática',
+    title: 'RAG e fine tuning com LoRA na prática',
     date: 'Dez 17, 2026',
     category: 'IA',
     excerpt:

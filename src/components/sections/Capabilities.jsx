@@ -35,7 +35,7 @@ export function Capabilities() {
                   Como posso contribuir
                 </h2>
                 <p className="max-w-sm text-[0.8rem] leading-relaxed text-muted-foreground text-left md:text-justify">
-                  Construo sistemas web, desde interfaces até APIs e banco de dados, sempre buscando código limpo e aplicações bem estruturadas.
+                  Construo APIs, integrações e ferramentas de IA, do banco de dados à tela, com testes antes de cada merge.
                 </p>
               </div>
 
@@ -48,16 +48,16 @@ export function Capabilities() {
 
                 <ul className="space-y-2.5 text-[0.8rem] leading-relaxed text-muted-foreground">
                   <li className="flex items-start gap-3 rounded-xl border border-border/60 bg-background/60 px-4 py-3 shadow-[0_8px_24px_rgba(0,0,0,0.04)]">
-                    <CircleDot className="mt-[0.38rem] h-2.5 w-2.5 flex-shrink-0 rounded-full text-green-600 animate-pulse" />
-                    <span>Clareza na interface e na experiência do usuário</span>
+                    <CircleDot className="mt-[0.38rem] h-2.5 w-2.5 flex-shrink-0 rounded-full text-green-600" />
+                    <span>Testes que cobrem concorrência e falhas, não só o caminho feliz</span>
                   </li>
 
                   <li className="flex items-start gap-3 rounded-xl border border-border/60 bg-background/60 px-4 py-3 shadow-[0_8px_24px_rgba(0,0,0,0.04)]">
-                    <CircleDot className="mt-[0.38rem] h-2.5 w-2.5 flex-shrink-0 rounded-full text-green-600 animate-pulse" />
+                    <CircleDot className="mt-[0.38rem] h-2.5 w-2.5 flex-shrink-0 rounded-full text-green-600" />
                     <span>Organização de código e manutenção a longo prazo</span>
                   </li>
                   <li className="flex items-start gap-3 rounded-xl border border-border/60 bg-background/60 px-4 py-3 shadow-[0_8px_24px_rgba(0,0,0,0.04)]">
-                    <CircleDot className="mt-[0.38rem] h-2.5 w-2.5 flex-shrink-0 rounded-full text-green-600 animate-pulse" />
+                    <CircleDot className="mt-[0.38rem] h-2.5 w-2.5 flex-shrink-0 rounded-full text-green-600" />
                     <span>Integração consistente entre as camadas da aplicação</span>
                   </li>
                 </ul>

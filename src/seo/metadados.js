@@ -54,7 +54,7 @@ const pessoa = {
   '@id': `${SITE_URL}/#pessoa`,
   name: AUTOR,
   url: `${SITE_URL}/`,
-  jobTitle: 'Desenvolvedor Web, IA aplicada e Segurança de IA',
+  jobTitle: 'Desenvolvedor Backend',
   address: {
     '@type': 'PostalAddress',
     addressLocality: 'Curitiba',
@@ -81,7 +81,7 @@ function grafo(...nos) {
 }
 
 const DESCRICAO_HOME =
-  'Desenvolvedor em Curitiba. Faço sistemas web, ferramentas de IA aplicada e segurança de agentes de IA, com código aberto no GitHub e anotações no blog.'
+  'Desenvolvedor backend em Curitiba. Crio APIs com Node.js e TypeScript e ferramentas de IA aplicada e segurança de agentes, com código aberto no GitHub e anotações no blog.'
 const DESCRICAO_PROJETOS =
   'Projetos de IA aplicada, segurança de agentes de IA e desenvolvimento web, cada um com código no GitHub, prints reais e o que aprendi fazendo.'
 const DESCRICAO_BLOG =
@@ -90,7 +90,7 @@ const DESCRICAO_BLOG =
 export function rotaHome() {
   return {
     path: '/',
-    title: 'Gabriel Campeão | Desenvolvedor Web, IA e Segurança em Curitiba',
+    title: 'Gabriel Campeão | Desenvolvedor Backend e IA aplicada em Curitiba',
     description: DESCRICAO_HOME,
     image: urlAbsoluta(IMAGEM_PADRAO),
     type: 'website',

@@ -22,8 +22,8 @@ export function ClientsStrip() {
             Projetos selecionados
             </p>
             <p className="max-w-sm text-[0.8rem] leading-relaxed text-muted-foreground">
-              Aplicações e sistemas desenvolvidos com foco em prática real,
-              organização de código e evolução contínua como desenvolvedor.
+              Ferramentas de IA e backends com testes e resultados medidos,
+              todos com código aberto no GitHub.
             </p>
           </motion.div>
 

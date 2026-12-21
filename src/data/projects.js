@@ -4,7 +4,6 @@ import helpdeskLogin from '../assets/helpdesk-login.jpg'
 import swagger from '../assets/marketplace-swagger.jpg'
 import swaggerRotas from '../assets/marketplace-swagger-rotas.jpg'
 import conversor from '../assets/conversor.jpg'
-import objetivos from '../assets/objetivos.jpg'
 import feintRepo from '../assets/feint-repo.jpg'
 import feintBenchmark from '../assets/feint-benchmark.png'
 import guardrailsRepo from '../assets/guardrails-repo.jpg'
@@ -106,7 +105,7 @@ export const projects = [
   },
   {
     slug: 'llm-finetuning-lora',
-    title: 'LLM Fine Tuning com LoRA',
+    title: 'Fine tuning com LoRA',
     role: 'IA aplicada',
     year: '2026',
     tags: ['Python', 'PyTorch', 'PEFT', 'TRL', 'LoRA'],
@@ -278,32 +277,5 @@ export const projects = [
       'Dockerfile que já instala ffmpeg, python3 e o yt-dlp mais recente',
     ],
   },
-  {
-    slug: 'objetivos-do-ano',
-    title: 'Meus Objetivos do Ano',
-    role: 'Frontend',
-    year: '2024',
-    tags: ['HTML', 'CSS', 'JavaScript'],
-    githubURL: 'https://github.com/gabrielcampeao/SITE-ALURA-PROJECT',
-    summary:
-      'Página feita durante o curso de HTML da Alura: um painel com abas para quatro metas pessoais, cada uma com contador regressivo até a data limite.',
-    description: [
-      'Fiz pra treinar HTML, CSS e JavaScript puro.',
-      'As abas trocam de objetivo no clique e a contagem mostra dias, horas, minutos e segundos, atualizando a cada segundo.',
-      'Não tem build nem dependência, é só abrir o index.html no navegador.',
-    ],
-    previews: [
-      { src: objetivos, alt: 'Página Meus Objetivos do Ano com quatro abas e a contagem regressiva', caption: 'As quatro abas e a contagem regressiva. Os contadores estão zerados porque as datas eram de 2024.' },
-    ],
-    details: [
-      { label: 'Tipo', value: 'Página Estática' },
-      { label: 'Stack', value: 'HTML + CSS + JavaScript' },
-      { label: 'Escopo', value: 'Abas e contagem regressiva' },
-      { label: 'Ano', value: '2024' },
-    ],
-    highlights: [
-      'Sem frameworks, com todo o estilo em um único style.css',
-      'As datas ficam em constantes no main.js, fáceis de trocar por metas próprias',
-    ],
-  },
+
 ]
