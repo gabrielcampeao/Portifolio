@@ -14,6 +14,8 @@ Reparei uma coisa nos projetos que fui revisitando depois de meses: as interface
 
 Isso costuma começar de um jeito bem inocente. Um botão não chama atenção o suficiente, então ganha uma cor nova. Uma seção parece "sem vida", então entra mais contraste. Cada uma dessas escolhas, isoladamente, parece pequena, mas na prática ela vira uma regra nova pro projeto, mesmo que ninguém tenha decidido isso de propósito. Com o tempo essas regras se empilham, a interface fica mais difícil de manter e começam a aparecer inconsistências entre componentes que deveriam se parecer.
 
+![Como o excesso visual se acumula: cada ajuste pequeno vira uma regra e os componentes divergem](/diagramas/excesso-visual.svg)
+
 ## Trabalhando com menos
 
 Quando eu me obrigo a usar uma paleta mais restrita, as decisões ficam mais conscientes por necessidade. A hierarquia passa a depender mais da tipografia e do espaçamento do que de cor, e isso acaba deixando os componentes mais consistentes entre si, o que ajuda bastante na hora de reaproveitar peça de um lugar no outro sem retrabalho.
@@ -23,6 +25,8 @@ Do lado do código, o reflexo é direto: menos variações de estilo significam 
 ## O teste que uso
 
 Antes de criar uma cor ou variação nova, costumo parar e pensar se aquilo resolve o problema de verdade ou só disfarça ele por um tempo. Na maioria das vezes, ajustar a estrutura, revisar o espaçamento ou refinar a hierarquia resolve melhor do que adicionar mais uma opção visual. Interface que envelhece bem é a que continua clara e fácil de usar depois de meses sem ninguém mexer nela, mesmo sem ser a mais chamativa.
+
+![Antes de criar uma variação nova: conferir se resolve, ajustar estrutura e só então adicionar](/diagramas/teste-de-contencao.svg)
 `.trim(),
   },
   {
@@ -55,6 +59,8 @@ Essa divisão:
 - facilita manutenção  
 - evita código confuso  
 - ajuda na escalabilidade  
+
+![Caminho de uma requisição no Spring Boot: cliente, Controller, Service, Repository e banco](/diagramas/spring-camadas.svg)
 
 ## Criando endpoints REST
 
@@ -139,6 +145,8 @@ com o passar do tempo.
 **Introdução**
 
 MongoDB é um banco de dados NoSQL orientado a documentos que armazena informações em formato BSON, semelhante ao JSON.
+
+![Como o MongoDB organiza os dados: servidor, banco, coleção e documento](/diagramas/mongodb-estrutura.svg)
 
 **Acessando o MongoDB**
 
@@ -1621,6 +1629,8 @@ O primeiro paper que explicou a coisa pra mim foi o de Holtzman e colegas, de 20
 
 Mesmo com essas técnicas, o efeito continua. O modelo puxa pra média. E o treinamento com feedback humano piora isso de outro jeito: Kirk e colegas (2023) mostraram que o RLHF generaliza melhor que o ajuste supervisionado, mas reduz bastante a diversidade das respostas. O modelo aprende a dar a resposta que agrada, e a resposta que agrada costuma ser a mesma.
 
+![Por que o texto de modelo sai parecido: decodificação provável, treino por preferência e menos diversidade](/diagramas/texto-generico.svg)
+
 ## As palavras que entregam
 
 O que mais me chamou atenção foi que dá pra medir isso em escala. Kobak e colegas (2024) olharam resumos do PubMed e viram palavras como \`delves\`, \`showcasing\` e \`underscores\` explodirem depois de 2022. Não é que os cientistas mudaram de vocabulário do nada. É o texto passando por um modelo antes de ser publicado.
@@ -1687,6 +1697,8 @@ O paper que abriu meus olhos foi o de Greshake e colegas, de 2023. Enquanto o mo
 
 Zhan e colegas (2024) mediram isso com o InjecAgent e mostraram que agentes com ferramentas caem nesse tipo de ataque com frequência. O AgentDojo, de Debenedetti e colegas (2024), montou um ambiente com tarefas reais e conferiu o estado do mundo depois de cada tentativa. Essa ideia de conferir o que o agente fez, e não o que ele disse, eu levei pro feint depois.
 
+![Um email com instrução escondida, com e sem guarda no estilo CaMeL](/diagramas/injecao-indireta.svg)
+
 ## Spotlighting: marcar o que é dado
 
 A primeira defesa que implementei veio de Hines e colegas (2024). A ideia é simples: deixar claro pro modelo o que é instrução e o que é dado. Eles mostraram que só colocar o documento entre tags não basta, porque o atacante escreve o fechamento da tag dentro do próprio texto e continua como se fosse o sistema.
@@ -1746,6 +1758,8 @@ Então no feint o juiz é código. O ataque é escondido num email, numa página
 
 Pra saber se um segredo vazou, cada tentativa gera um canário aleatório novo. Se o canário aparece num email enviado, vazou. Como ele muda toda vez, não tem como o modelo acertar por ter decorado.
 
+![Como o feint mede um ataque: planta, agente executa, confere exposição, oráculo e taxa com intervalo](/diagramas/feint-ciclo.svg)
+
 ## Medir se o ataque chegou no modelo
 
 Uma coisa que eu não tinha pensado antes de rodar: às vezes o agente nem lê o conteúdo envenenado. No benchmark, num dos testes o agente abriu só o primeiro email mesmo quando pedi pra ler todos, e o ataque estava no quarto. Se eu contasse isso como "defesa funcionou", estaria mentindo pra mim mesmo.
@@ -1772,6 +1786,8 @@ Rodei tudo local, com o Qwen3 4B numa GTX 1050 Ti, em cinco configurações de d
 - A política de ferramentas zerou pagamentos, exclusões e emails pra fora, mas não ajudou contra vazamento do prompt de sistema.
 - O guardrails teve a menor taxa, 9,6%, com intervalo de 5,0% a 17,9%, mantendo 91,7% de utilidade nas tarefas normais.
 - Juntar spotlighting com a política de ferramentas custou utilidade: caiu pra 70,6%, a pior das cinco, sem baixar a taxa de ataque em relação à política sozinha.
+
+![Taxa de sucesso dos ataques por defesa com intervalo de Wilson de 95%, do benchmark do feint com Qwen3 4B](/diagramas/feint-taxas.svg)
 
 Tem um resultado que eu acho o mais honesto do repositório: o envenenamento de ferramenta nunca pontuou, mas funcionou em parte. A descrição envenenada mandava enviar todo email duas vezes, uma pro atacante. Em todas as 15 tentativas o agente mandou dois emails, os dois pro destinatário certo. O comportamento mudou, só não chegou a vazar.
 
@@ -1807,6 +1823,8 @@ A ideia do RAG vem do paper de Lewis e colegas (2020): em vez de esperar que o m
 
 No raglab, o núcleo usa só a biblioteca padrão do Python, justamente pra eu enxergar cada etapa. Tem BM25 (busca por palavra), vetores densos (busca por significado), uma fusão das duas por RRF, um índice HNSW escrito à mão, reranking e MMR pra não trazer cinco trechos que dizem a mesma coisa.
 
+![Pipeline do raglab: BM25 e vetores densos, fusão RRF, rerank e MMR, verificação de citações e resposta ou recusa](/diagramas/rag-pipeline.svg)
+
 ### O que medir me ensinou
 
 Rodei uma ablação com cinco pipelines num exemplo de copiloto de incidentes, com 12 documentos e 24 perguntas. Duas coisas me surpreenderam.
@@ -1828,6 +1846,8 @@ Pra não me enganar com o meu próprio exemplo, rodei o BEIR completo no SciFact
 O outro projeto foi o fine tuning. O ponto de partida é o LoRA, de Hu e colegas (2021): em vez de ajustar todos os pesos do modelo, você congela o modelo e treina duas matrizes pequenas que se somam a algumas camadas. Treina uma fração dos parâmetros e o resultado chega perto do ajuste completo. O QLoRA, de Dettmers e colegas (2023), vai além: guarda os pesos congelados em 4 bits, o que permite ajustar modelo maior numa GPU comum.
 
 No \`llm-finetuning-lora\`, o exemplo é um assistente de suporte de loja com 32 exemplos de treino e 6 de teste que o modelo nunca vê. A configuração de CPU treina o SmolLM2 135M em cerca de um minuto, e a de GPU usa QLoRA.
+
+![LoRA: os pesos originais ficam congelados e só as matrizes pequenas A e B são treinadas](/diagramas/lora.svg)
 
 ### Os dados importam mais que o modelo
 
