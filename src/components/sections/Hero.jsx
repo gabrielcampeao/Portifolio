@@ -7,21 +7,20 @@ import { ScrambleText } from '../ui/TextScrambleEffect'
 import { AnimatedGridPattern } from '../ui/animated-grid-pattern'
 
 const skills = [
+  'Node.js',
+  'TypeScript',
+  'NestJS',
   'IA aplicada',
   'Segurança de IA',
   'Python',
-  'Interfaces Web',
-  'React.js',
-  'Next.js',
-  'Tailwind CSS',
-  'Backend',
-  'Java',
-  'Spring Boot',
-  'FastAPI',
-  'SQL Alchemy',
-  'MySQL',
   'PostgreSQL',
-  'Git'
+  'MongoDB',
+  'Redis',
+  'GraphQL',
+  'Docker',
+  'React',
+  'Next.js',
+  'Git',
 ]
 
 const stats = [

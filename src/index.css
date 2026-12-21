@@ -97,3 +97,33 @@
     --font-sans: 'Geist Variable', sans-serif;
   }
 }
+
+@media print {
+  @page {
+    size: A4;
+  }
+  .cv,
+  .cv .text-sm {
+    font-size: 9pt;
+    line-height: 1.3;
+  }
+  .cv h1 {
+    font-size: 15pt;
+    letter-spacing: 0;
+  }
+  .cv h2 {
+    font-size: 10pt;
+    letter-spacing: 0;
+    font-weight: 700;
+  }
+  .cv section {
+    padding-top: 0.4rem;
+    padding-bottom: 0.4rem;
+  }
+  .cv ul {
+    margin-top: 0.2rem;
+  }
+  .cv .space-y-1 > * + * {
+    margin-top: 0.1rem;
+  }
+}
