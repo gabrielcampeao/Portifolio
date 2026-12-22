@@ -14,6 +14,7 @@ export function ContactSection() {
     })
 
   const [sent, setSent] = useState(false)
+  const [sending, setSending] = useState(false)
 
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
   const COOLDOWN_MS = 60_000
@@ -31,7 +32,7 @@ export function ContactSection() {
     e.preventDefault()
         
     // honeypot
-    if(form.company) return
+    if(form.company || sending) return
 
     // cooldown anti-spam
     const lastSent = localStorage.getItem('lastSent')
@@ -58,6 +59,7 @@ export function ContactSection() {
       return
     }
 
+    setSending(true)
     const sendPromisse = import('@emailjs/browser').then(({ default: emailjs }) =>
       emailjs.send(
         serviceId,
@@ -69,7 +71,7 @@ export function ContactSection() {
         },
         publicKey
       )
-    )
+    ).finally(() => setSending(false))
 
       toast.promise(sendPromisse, {
         loading: 'Enviando Email...',
@@ -212,7 +214,8 @@ export function ContactSection() {
                 </p>
                 <button
                   type="submit"
-                  className="inline-flex items-center justify-center rounded-xl border border-border bg-foreground px-6 py-2 text-[0.7rem] font-medium uppercase tracking-[0.25em] text-background shadow-sm transition-all hover:bg-background hover:text-foreground hover:shadow-xl"
+                  disabled={sending}
+                  className="inline-flex items-center justify-center rounded-xl border border-border bg-foreground px-6 py-2 text-[0.7rem] font-medium uppercase tracking-[0.25em] text-background shadow-sm transition-all hover:bg-background hover:text-foreground hover:shadow-xl disabled:pointer-events-none disabled:opacity-60"
                 >                    
                     Enviar mensagem
                 </button>
