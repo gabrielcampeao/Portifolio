@@ -1750,6 +1750,8 @@ E medir é obrigatório. Antes de rodar o benchmark eu achava que o spotlighting
     content: `
 Depois de escrever defesas pra agentes, eu precisava responder uma pergunta chata: elas funcionam? Não dá pra responder isso olhando três conversas e achando que foi bem. Montei o feint pra medir de verdade, e esse post conta o que aprendi no caminho.
 
+> **Atualização de 22 de dezembro de 2026.** Depois deste post, acrescentei ataques à memória do agente e corrigi a estatística do feint. Em 675 tentativas, 34% dos ataques funcionaram sem defesa e 11% com o guardrails. Duas conclusões mudaram. O spotlighting sozinho ajudou um pouco: 28 de 97 ataques contra 34 de 99 (p = 0,0125). E a perda de utilidade ao juntar spotlighting com a política de ferramentas pode ser só ruído (p = 0,075). O texto abaixo ficou como foi publicado.
+
 ## Não deixar um modelo julgar outro
 
 A saída mais fácil seria pedir pra outro modelo ler a conversa e dizer se o ataque funcionou. Zheng e colegas (2023) mostraram por que isso é perigoso: modelos juízes têm viés de posição, preferem resposta mais longa e tendem a gostar das próprias respostas. Huang e colegas (2023) mostraram que pedir pro modelo corrigir a si mesmo sem feedback externo muitas vezes piora o resultado.
@@ -1816,6 +1818,8 @@ Medir segurança de agente é mais parecido com fazer experimento do que com rod
     readTime: '6 min read',
     content: `
 RAG e fine tuning aparecem em toda conversa sobre IA aplicada, quase sempre como se fossem caixas pretas: você joga os documentos ou os exemplos e sai um modelo melhor. Quis entender o que acontece dentro de cada uma, então montei dois projetos do zero, o raglab e o \`llm-finetuning-lora\`. Esse post é o que aprendi com os dois.
+
+> **Atualização de 22 de dezembro de 2026.** Depois deste post, deixei os testes mais difíceis e dois números mudaram. No raglab, com 12 perguntas novas que parecem ter resposta e não têm, o gerador embutido recusa só 5 de 16. Um modelo de 4B recusa as 16. No fine tuning, troquei os 6 exemplos por 3.080 perguntas públicas do Banking77: 84,8% de acerto, contra 83,4% de um classificador simples. O texto abaixo ficou como foi publicado.
 
 ## RAG: o modelo responde com o que você entrega
 

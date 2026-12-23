@@ -125,6 +125,6 @@ export const clients = [
   'Feint',
   'Guardrails',
   'Raglab',
-  'Marketplace API',
-  'Wapper',
+  'Teserach',
+  'SentinelOps',
 ]
