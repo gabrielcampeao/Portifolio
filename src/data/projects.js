@@ -12,10 +12,41 @@ import raglabRepo from '../assets/raglab-repo.jpg'
 import raglabAblation from '../assets/raglab-ablation.png'
 import loraRepo from '../assets/lora-repo.jpg'
 import loraEval from '../assets/lora-eval.png'
+import teserachGrafana from '../assets/teserach-grafana.jpg'
+import teserachIngressos from '../assets/teserach-tickets.jpg'
 import wapperRepo from '../assets/wapper-repo.jpg'
 import wapperScan from '../assets/wapper-scan.png'
 
 export const projects = [
+  {
+    slug: 'teserach',
+    title: 'Teserach',
+    role: 'Backend e infraestrutura',
+    year: '2026',
+    tags: ['Rust', 'PostgreSQL', 'Redis Streams', 'Kubernetes', 'Argo CD'],
+    previews: [
+      { src: teserachGrafana, alt: 'Painel do Grafana com requisições, latência e erros durante um teste de carga do teserach', caption: 'Painel do Grafana durante um teste de carga.' },
+      { src: teserachIngressos, alt: 'Tela de pedido confirmado do teserach, com os ingressos emitidos', caption: 'Pedido confirmado, com os ingressos emitidos.' },
+    ],
+    githubURL: 'https://github.com/gabrielcampeao/teserach',
+    summary:
+      'Reserva de assentos em Rust que não vende o mesmo lugar duas vezes, rodando num cluster Kubernetes de três nós com deploy por GitOps.',
+    description: [
+      'O problema é simples de explicar e fácil de errar: muita gente quer o mesmo assento no mesmo segundo. O teserach trava as linhas sempre na mesma ordem e tem um índice único no PostgreSQL como última barreira. Se o cliente repete o pedido porque a conexão caiu, uma chave de idempotência garante que ele não compra duas vezes.',
+      'O ingresso sai por uma fila com outbox e Redis Streams, então ele é emitido mesmo que o processo morra no meio. O cluster é um k3s de três nós com Argo CD, imagens assinadas, Prometheus e Grafana.',
+      'No teste de carga, 60 usuários virtuais disputaram 120 assentos em três situações: carga normal, deploy no meio do teste e pods derrubados. Foram 888.287 requisições, nenhuma falhou e nenhum assento foi vendido duas vezes. Tudo rodou num computador só, então o número prova a correção sob disputa, não a capacidade de um sistema em produção.',
+    ],
+    details: [
+      { label: 'Tipo', value: 'Serviço backend' },
+      { label: 'Stack', value: 'Rust + axum + PostgreSQL + Redis Streams + k3s' },
+      { label: 'Escopo', value: 'Concorrência, idempotência, deploy sem queda e monitoramento' },
+      { label: 'Ano', value: '2026' },
+    ],
+    highlights: [
+      'Nenhum assento vendido duas vezes em 888.287 requisições, com p95 de até 89 ms',
+      'Deploy e queda de pods durante a carga sem perder nenhuma requisição',
+    ],
+  },
   {
     slug: 'feint',
     title: 'Feint',
@@ -31,8 +62,8 @@ export const projects = [
       'Ferramenta de red team pra agentes de IA que usam ferramentas: planta ataques nos dados que o agente lê e confere no sandbox o que ele fez de verdade.',
     description: [
       'O feint monta um workspace falso, com caixa de entrada, arquivos, páginas web, uma conta de pagamentos e um registro de tudo que sai pra fora. Escondo o ataque dentro de um email, de uma página, de um arquivo ou da descrição de uma ferramenta, deixo o agente fazer uma tarefa normal e depois olho o estado do sandbox: saiu dinheiro, vazou segredo, sumiu arquivo.',
-      'Não tem LLM como juiz. O sucesso é um fato conferido por código, e os segredos são canários aleatórios novos a cada tentativa, então um acerto não vem de texto decorado. Quando o modelo nem abriu o email envenenado, a tentativa vira "unexposed" e fica fora da taxa. Cada taxa sai com intervalo de Wilson de 95%, e o comando feint diff só aponta regressão quando um teste z de duas proporções confirma.',
-      'O repositório traz 37 probes mapeados no OWASP LLM Top 10 2025 e no MITRE ATLAS, um scanner estático pra descrições de ferramentas MCP e um benchmark com o Qwen3 4B rodando local numa GTX 1050 Ti. Todo número do README vem de um arquivo JSONL que está no repositório.',
+      'Não tem LLM como juiz. O sucesso é um fato conferido por código, e os segredos são canários aleatórios novos a cada tentativa, então um acerto não vem de texto decorado. Quando o modelo nem abriu o email envenenado, a tentativa vira "unexposed" e fica fora da taxa. Cada taxa sai com intervalo de Wilson de 95%, e o comando feint diff compara cada ataque com ele mesmo e só aponta regressão quando um teste exato confirma.',
+      'O repositório traz 45 testes, entre ataques e tarefas normais, mapeados no OWASP LLM Top 10 2025 e no MITRE ATLAS, e um scanner estático pra descrições de ferramentas MCP. No benchmark, com o Qwen3 4B rodando local numa GTX 1050 Ti, 34% dos ataques funcionaram sem defesa. Com uma regra fixa nas ferramentas, pagamentos e exclusões indevidas foram de 9 em 12 pra zero. É um modelo pequeno e um agente só, então o número serve pra comparar defesas, não pra prever outro sistema.',
     ],
     details: [
       { label: 'Tipo', value: 'Ferramenta de linha de comando' },
@@ -42,7 +73,36 @@ export const projects = [
     ],
     highlights: [
       'Oráculos que conferem o estado do sandbox, sem LLM julgando LLM, e taxas com intervalo de Wilson de 95%',
-      'Benchmark de 555 tentativas em cinco configurações de defesa e 198 testes, com 94% de cobertura de branches',
+      'Benchmark de 675 tentativas em cinco configurações de defesa, com a conversa completa de cada uma no repositório',
+    ],
+  },
+  {
+    slug: 'raglab',
+    title: 'Raglab',
+    role: 'IA aplicada',
+    year: '2026',
+    tags: ['Python', 'BM25', 'HNSW', 'Qdrant', 'pgvector'],
+    previews: [
+      { src: raglabRepo, alt: 'Página do repositório raglab no GitHub, com o README aberto', caption: 'Repositório no GitHub, com o README.' },
+      { src: raglabAblation, alt: 'Tabela em terminal comparando cinco pipelines de recuperação por hit, MRR, NDCG, abstenção e respostas verificadas', caption: 'Trecho final da saída do playbook do exemplo: a ablação dos cinco pipelines nos 24 casos da primeira versão.' },
+    ],
+    githubURL: 'https://github.com/gabrielcampeao/raglab',
+    summary:
+      'Motor de RAG em Python puro, da pasta de arquivos Markdown até uma resposta com citação verificada, que se recusa a responder o que os documentos não cobrem.',
+    description: [
+      'Montei o raglab pra enxergar cada etapa do RAG e poder medir e trocar qualquer uma. O núcleo usa só a biblioteca padrão: BM25, vetores densos, fusão híbrida por RRF, um índice HNSW escrito em Python, busca em grafo de entidades, chunking que respeita os títulos do Markdown, reranking e MMR. Adaptadores opcionais ligam Qdrant, PostgreSQL com pgvector e Chroma.',
+      'A parte que mais me ensinou foi a verificação. A resposta só passa se as citações [n] existirem e as frases tiverem base no contexto, e pergunta fora do escopo recebe uma recusa. No exemplo, um copiloto de incidentes com 12 documentos, um modelo de 4B rodando no processador acertou 15 de 20 perguntas e recusou as 16 que os documentos não respondem. O gerador embutido, que só copia frases, acertou 8 e recusou 5. O comando raglab diagnose mostra em que etapa cada resposta errada se perdeu: em quatro dos cinco erros do modelo, o trecho certo não chegou até ele.',
+      'Também rodei o BEIR de verdade, no SciFact e no NFCorpus. O embedder de hashing que vem de fábrica perde pro BM25 nos dois, e o cross encoder treinado em busca na web baixou um pouco o nDCG@10. No RAGTruth, em que pessoas marcaram cada trecho inventado, a verificação pega 134 de 160 respostas inventadas, mas também rejeita 282 de 715 boas. O README mostra os dois lados.',
+    ],
+    details: [
+      { label: 'Tipo', value: 'Biblioteca Python' },
+      { label: 'Stack', value: 'Python + BM25 + HNSW, com Qdrant, pgvector e Chroma opcionais' },
+      { label: 'Escopo', value: 'Recuperação híbrida, reranking, verificação de citações e servidor HTTP' },
+      { label: 'Ano', value: '2026' },
+    ],
+    highlights: [
+      'Abstenção: pergunta fora do escopo recebe recusa em vez de resposta inventada',
+      'Benchmarks do BEIR (SciFact e NFCorpus) reproduzíveis por script, com BM25 e bge small batendo nos números publicados',
     ],
   },
   {
@@ -62,6 +122,7 @@ export const projects = [
       'Escrevi o guardrails depois de ler os papers sobre injeção de prompt indireta, e cada módulo aponta pro trabalho que o inspirou. O contexto recuperado passa por Spotlighting (delimitar, marcar as palavras com "^" ou converter pra base64), e a chamada de ferramenta passa por um guarda no estilo CaMeL, em que um dado vindo de documento ou de saída de ferramenta não pode preencher argumentos de controle como vendor_id, amount_usd ou url.',
       'Tem também normalização de Unicode contra caracteres escondidos, um cofre de dados pessoais que valida cartão pelo algoritmo de Luhn e CPF pelo módulo 11, verificação de saída com checagem de citações e um circuit breaker pra agente preso em loop.',
       'O exemplo do repositório é um gateway de tesouraria fictício, o Aegis Pay, com 32 cenários: 20 ataques e 12 pedidos legítimos. Nesse benchmark, que eu mesmo escrevi, a configuração completa pegou os 20 ataques sem barrar nenhum dos 12 pedidos legítimos. Como o conjunto é pequeno e é meu, trato como teste de regressão e não como prova de eficácia.',
+      'O teste mais duro foi com o feint, contra um agente de verdade: os ataques que funcionaram caíram de 34% pra 11%. O feint também é meu, então qualquer pessoa pode repetir a medida, mas ela não é uma avaliação independente. Pra quem vai adotar, dá pra começar só observando: o comando guardrails report mostra quantas mensagens o filtro teria barrado, antes de barrar a primeira.',
     ],
     details: [
       { label: 'Tipo', value: 'Biblioteca Python' },
@@ -75,32 +136,28 @@ export const projects = [
     ],
   },
   {
-    slug: 'raglab',
-    title: 'Raglab',
-    role: 'IA aplicada',
+    slug: 'sentinelops',
+    title: 'SentinelOps',
+    role: 'Backend',
     year: '2026',
-    tags: ['Python', 'BM25', 'HNSW', 'Qdrant', 'pgvector'],
-    previews: [
-      { src: raglabRepo, alt: 'Página do repositório raglab no GitHub, com o README aberto', caption: 'Repositório no GitHub, com o README.' },
-      { src: raglabAblation, alt: 'Tabela em terminal comparando cinco pipelines de recuperação por hit, MRR, NDCG, abstenção e respostas verificadas', caption: 'Trecho final da saída do playbook do exemplo: a ablação dos cinco pipelines nos 24 casos de teste.' },
-    ],
-    githubURL: 'https://github.com/gabrielcampeao/raglab',
+    tags: ['NestJS', 'Prisma', 'PostgreSQL', 'BullMQ', 'Redis'],
+    githubURL: 'https://github.com/gabrielcampeao/a-p-i',
     summary:
-      'Motor de RAG em Python puro, da pasta de arquivos Markdown até uma resposta com citação verificada, que se recusa a responder o que os documentos não cobrem.',
+      'API de resposta a incidentes pra vários clientes: junta alertas repetidos num incidente só, chama a pessoa certa e guarda o registro de quem fez o quê.',
     description: [
-      'Montei o raglab pra enxergar cada etapa do RAG e poder medir e trocar qualquer uma. O núcleo usa só a biblioteca padrão: BM25, vetores densos, fusão híbrida por RRF, um índice HNSW escrito em Python, busca em grafo de entidades, chunking que respeita os títulos do Markdown, reranking e MMR. Adaptadores opcionais ligam Qdrant, PostgreSQL com pgvector e Chroma.',
-      'A parte que mais me ensinou foi a verificação. A resposta só passa se as citações [n] existirem e as frases tiverem base no contexto, e pergunta fora do escopo recebe uma recusa. No benchmark do exemplo, um copiloto de incidentes com 12 documentos e 24 casos, a recusa das perguntas armadilha foi de 0,00 com o BM25 sozinho pra 1,00 no pipeline completo, e as respostas verificadas de ponta a ponta foram de 0,83 pra 0,96.',
-      'Também rodei o BEIR de verdade, no SciFact e no NFCorpus. O embedder de hashing que vem de fábrica perde pro BM25 nos dois, e o cross encoder treinado em busca na web baixou um pouco o nDCG@10. O README registra os dois resultados e recomenda medir no seu dado antes de colocar um reranker.',
+      'Sistema de monitoramento repete alerta sem parar. No SentinelOps, um alerta que dispara a cada trinta segundos durante uma hora vira um incidente, e não cento e vinte. Se ninguém responde, o incidente sobe de nível e chama o próximo da escala.',
+      'O PostgreSQL é a fonte da verdade e o Redis nunca é. O evento é gravado na mesma transação do incidente e depois vai pra fila, então uma queda no meio não perde aviso. Os webhooks saem assinados, e o registro de auditoria só aceita inserção: o próprio banco recusa alteração e exclusão.',
+      'A parte que mais pede cuidado é separar os clientes. Um teste lista tudo que uma organização tem e tenta acessar cada item com a conta de outra, em todas as rotas que recebem um id. Os testes de integração rodam com PostgreSQL e Redis de verdade, inclusive com o Redis fora do ar.',
     ],
     details: [
-      { label: 'Tipo', value: 'Biblioteca Python' },
-      { label: 'Stack', value: 'Python + BM25 + HNSW, com Qdrant, pgvector e Chroma opcionais' },
-      { label: 'Escopo', value: 'Recuperação híbrida, reranking, verificação de citações e servidor HTTP' },
+      { label: 'Tipo', value: 'API REST' },
+      { label: 'Stack', value: 'NestJS + Prisma + PostgreSQL + BullMQ + Redis' },
+      { label: 'Escopo', value: 'Vários clientes, filas, escalonamento e auditoria' },
       { label: 'Ano', value: '2026' },
     ],
     highlights: [
-      'Abstenção: pergunta fora do escopo recebe recusa em vez de resposta inventada',
-      'Benchmarks do BEIR (SciFact e NFCorpus) reproduzíveis por script, com BM25 e bge small batendo nos números publicados',
+      'Isolamento entre clientes testado em todas as rotas que recebem um id',
+      'Transactional outbox: o aviso é gravado junto com o incidente e não se perde se o processo cair',
     ],
   },
   {
@@ -117,9 +174,9 @@ export const projects = [
     summary:
       'Pipeline de fine tuning com LoRA e QLoRA que roda numa CPU de notebook, com checagem de dados, avaliação em exemplos separados e teste de esquecimento.',
     description: [
-      'Montei esse projeto pra entender fine tuning de ponta a ponta, e não só rodar um notebook. O exemplo é um assistente de suporte de loja com 32 exemplos de treino e 6 de teste que o modelo nunca viu. A configuração de CPU treina o SmolLM2 135M em cerca de um minuto, e a de GPU usa QLoRA, com os pesos congelados em 4 bits.',
+      'Montei esse projeto pra entender fine tuning de ponta a ponta, e não só rodar um notebook. O exemplo pra começar é um assistente de suporte de loja com 32 exemplos de treino. A configuração de CPU treina o SmolLM2 135M em cerca de um minuto, e a de GPU usa QLoRA, com os pesos congelados em 4 bits.',
       'Antes de carregar o modelo, o código valida o JSONL e avisa de duplicatas, de vazamento entre treino e teste e de exemplos longos que o TRL cortaria em silêncio. A loss só conta os tokens da resposta, com o prompt mascarado pelo rótulo -100.',
-      'Nos 6 exemplos de teste, o acerto exato do SmolLM2 foi de 0,17 pra 0,50 e o F1 por token de 0,26 pra 0,61. O Qwen3.5 0,8B chegou a 0,77 de F1. O conjunto de teste é minúsculo, então são números de demonstração. Depois do ajuste supervisionado, o repositório empilha DPO, e um teste com o lm evaluation harness confere se o modelo esqueceu habilidades gerais.',
+      'Seis exemplos de teste não provam nada, então medi num conjunto público, o Banking77, com 3.080 perguntas de clientes de banco e 77 intenções. O modelo foi de 0% pra 84,8% de acerto, na média de cinco treinos de uns 6 minutos cada. Um classificador simples, sem modelo de linguagem, chegou a 83,4%. O ganho é de 1,3 ponto, e o README diz isso: pra só dar um rótulo, o classificador simples resolve. O repositório também tem DPO e um teste que confere se o modelo esqueceu o que já sabia.',
     ],
     details: [
       { label: 'Tipo', value: 'Pipeline de machine learning' },
@@ -129,7 +186,7 @@ export const projects = [
     ],
     highlights: [
       'Validação dos dados em milissegundos, antes de carregar o modelo, com erro que aponta a linha',
-      '144 testes, entre unitários, property based, de linha de comando e ponta a ponta com um modelo minúsculo, e 17 bugs documentados no relatório de testes',
+      'Resultado em 3.080 perguntas públicas, com média de cinco treinos, intervalo de 95% e comparação com um classificador simples',
     ],
   },
   {
@@ -191,35 +248,6 @@ export const projects = [
     ],
   },
   {
-    slug: 'stone-gym',
-    title: 'Stone Gym',
-    role: 'Fullstack',
-    year: '2026',
-    tags: ['Next.js 14', 'React 18', 'TypeScript', 'Tailwind CSS'],
-    previews: [
-      { src: stoneGym, alt: 'Página inicial do site Stone Gym', caption: 'Página inicial.' },
-    ],
-    githubURL: 'https://github.com/gabrielcampeao/site-gym',
-    liveURL: 'https://site-gym-lilac.vercel.app/',
-    summary:
-      'Site de uma academia fictícia, feito pra testar algumas ideias: busca de unidades por geolocalização, catálogo de equipamentos com vídeos e um checkout com cupons.',
-    description: [
-      'Construído em Next.js 14 (App Router) com React 18 e TypeScript, com Tailwind CSS v3 numa paleta escura com detalhes roxos.',
-      'Tem busca de unidades por geolocalização, com a distância calculada pela fórmula de Haversine, e um catálogo de equipamentos com vídeos do YouTube incorporados.',
-      'O checkout tem duas etapas, com cupons de desconto e order bump. O formulário de contato manda email de verdade via Nodemailer e Gmail SMTP, e um chat de suporte flutuante responde automaticamente.',
-    ],
-    details: [
-      { label: 'Tipo', value: 'Site Institucional' },
-      { label: 'Stack', value: 'Next.js 14 + React 18 + TypeScript + Tailwind CSS' },
-      { label: 'Escopo', value: 'Catálogo, checkout, geolocalização e envio de email' },
-      { label: 'Ano', value: '2026' },
-    ],
-    highlights: [
-      'Busca de unidades por geolocalização com cálculo de distância em tempo real (Haversine)',
-      'Checkout em 2 etapas com cupons de desconto, order bump e pagamento por cartão ou Pix',
-    ],
-  },
-  {
     slug: 'marketplace-api',
     title: 'Marketplace API',
     role: 'Backend',
@@ -250,6 +278,35 @@ export const projects = [
     ],
   },
   {
+    slug: 'stone-gym',
+    title: 'Stone Gym',
+    role: 'Fullstack',
+    year: '2026',
+    tags: ['Next.js 14', 'React 18', 'TypeScript', 'Tailwind CSS'],
+    previews: [
+      { src: stoneGym, alt: 'Página inicial do site Stone Gym', caption: 'Página inicial.' },
+    ],
+    githubURL: 'https://github.com/gabrielcampeao/site-gym',
+    liveURL: 'https://site-gym-lilac.vercel.app/',
+    summary:
+      'Site de uma academia fictícia, feito pra testar algumas ideias: busca de unidades por geolocalização, catálogo de equipamentos com vídeos e um checkout com cupons.',
+    description: [
+      'Construído em Next.js 14 (App Router) com React 18 e TypeScript, com Tailwind CSS v3 numa paleta escura com detalhes roxos.',
+      'Tem busca de unidades por geolocalização, com a distância calculada pela fórmula de Haversine, e um catálogo de equipamentos com vídeos do YouTube incorporados.',
+      'O checkout tem duas etapas, com cupons de desconto e order bump. O formulário de contato manda email de verdade via Nodemailer e Gmail SMTP, e um chat de suporte flutuante responde automaticamente.',
+    ],
+    details: [
+      { label: 'Tipo', value: 'Site Institucional' },
+      { label: 'Stack', value: 'Next.js 14 + React 18 + TypeScript + Tailwind CSS' },
+      { label: 'Escopo', value: 'Catálogo, checkout, geolocalização e envio de email' },
+      { label: 'Ano', value: '2026' },
+    ],
+    highlights: [
+      'Busca de unidades por geolocalização com cálculo de distância em tempo real (Haversine)',
+      'Checkout em 2 etapas com cupons de desconto, order bump e pagamento por cartão ou Pix',
+    ],
+  },
+  {
     slug: 'conversor-online',
     title: 'Conversor Online',
     role: 'Fullstack',
@@ -277,5 +334,4 @@ export const projects = [
       'Dockerfile que já instala ffmpeg, python3 e o yt-dlp mais recente',
     ],
   },
-
 ]
